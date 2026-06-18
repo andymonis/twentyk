@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spreadsheet</title>
+  <style><!--INLINE_CSS--></style>
+</head>
+<body>
+  <div id="app">
+    <div id="toolbar" class="toolbar">
+      <div class="toolbar-section toolbar-title">
+        <button id="sheet-manager-btn" type="button" aria-haspopup="true" aria-expanded="false">Sheets</button>
+        <div>
+          <div class="toolbar-label">Active sheet</div>
+          <div id="sheet-name">Sheet1</div>
+        </div>
+      </div>
+      <label class="toolbar-section formula-wrap" for="formula-bar">
+        <span class="formula-label">fx</span>
+        <input id="formula-bar" type="text" placeholder="Select a cell to edit" disabled />
+      </label>
+      <div id="sheet-menu" class="sheet-menu hidden" aria-hidden="true">
+        <div class="sheet-menu-header">Sheets</div>
+        <div id="sheet-list" class="sheet-list"></div>
+        <div class="sheet-menu-actions">
+          <button id="sheet-create-btn" type="button">New sheet</button>
+          <button id="sheet-delete-btn" type="button">Delete current</button>
+        </div>
+      </div>
+    </div>
+    <div id="grid-container"></div>
+  </div>
+  <script><!--INLINE_JS--></script>
+</body>
+</html>

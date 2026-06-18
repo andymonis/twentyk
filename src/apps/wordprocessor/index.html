@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wordprocessor</title>
+  <style><!--INLINE_CSS--></style>
+</head>
+<body>
+  <div id="app">
+    <header class="toolbar">
+      <div class="toolbar-section toolbar-title">
+        <button id="back-btn" class="toolbar-btn hidden" type="button">Documents</button>
+        <div>
+          <div id="toolbar-label" class="toolbar-label">Wordprocessor</div>
+          <div id="toolbar-title">All documents</div>
+        </div>
+      </div>
+      <div class="toolbar-section toolbar-actions">
+        <button id="new-doc-btn" class="toolbar-btn" type="button">New document</button>
+        <div id="editor-controls" class="editor-controls hidden">
+          <label class="visually-hidden" for="block-style">Block style</label>
+          <select id="block-style" class="toolbar-select">
+            <option value="p">Paragraph</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="li">Bullet</option>
+          </select>
+          <button class="toolbar-btn mark-btn" type="button" data-mark="b" aria-label="Bold">B</button>
+          <button class="toolbar-btn mark-btn" type="button" data-mark="i" aria-label="Italic">I</button>
+          <button class="toolbar-btn mark-btn" type="button" data-mark="u" aria-label="Underline">U</button>
+        </div>
+      </div>
+    </header>
+    <main id="viewport">
+      <section id="list-view" class="view">
+        <div class="section-head">
+          <h1>Documents</h1>
+          <span id="doc-count" class="section-note"></span>
+        </div>
+        <div id="document-list" class="document-list"></div>
+        <p id="empty-state" class="empty-state">No documents yet. Create one to start writing.</p>
+      </section>
+      <section id="editor-view" class="view hidden">
+        <label class="title-field">
+          <span class="field-label">Document title</span>
+          <input id="title-input" type="text" placeholder="Untitled document" autocomplete="off">
+        </label>
+        <div class="editor-shell">
+          <div id="editor-body" class="editor-body" aria-label="Document body"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script><!--INLINE_JS--></script>
+</body>
+</html>

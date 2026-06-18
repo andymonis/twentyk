@@ -1,0 +1,24 @@
+{
+  "name": "20k-web-suite",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "size": "node build/size-budget.mjs",
+    "check": "npm run build && npm run size",
+    "test:smoke:spreadsheet": "npm run build && node test/spreadsheet/smoke.mjs",
+    "watch": "node --watch-path=./src build/build.mjs",
+    "dev": "esbuild --servedir=dist",
+    "prototype:crm": "npm run build && npm run dev",
+    "host": "npx lite-server --port 3000",
+    "deploy": "node build/prepare-deploy-index.mjs && node build/deploy.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.6",
+    "playwright": "^1.54.1",
+    "basic-ftp": "^6.0.1",
+    "dotenv": "^17.4.2",
+    "fs-extra": "^11.3.5"
+  }
+}

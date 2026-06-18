@@ -1,0 +1,6 @@
+:root { color-scheme: light; font-family: ui-sans-serif, system-ui, sans-serif; }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #fffaf2; color: #1d1b16; }
+main { display: grid; gap: .6rem; justify-items: center; }
+h1 { margin: 0; font-size: 1.2rem; }
+#elapsed { margin: 0; font-size: 2rem; font-variant-numeric: tabular-nums; }
+button { border: 1px solid #1d1b16; background: transparent; padding: .45rem .8rem; cursor: pointer; }

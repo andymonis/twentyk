@@ -1,0 +1,289 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --app-vh: 100vh;
+  --vv-top: 0px;
+  --toolbar-height: 108px;
+}
+
+body {
+  font-size: 16px;
+  margin: 0;
+  padding: 8px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f5f5f5;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+#app {
+  height: calc(var(--app-vh) - 16px);
+}
+
+.toolbar {
+  position: fixed;
+  left: 8px;
+  top: calc(env(safe-area-inset-top, 0px) + var(--vv-top));
+  width: calc(100% - 16px);
+  height: var(--toolbar-height);
+  z-index: 4;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  background: #fcfcfc;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.toolbar-section {
+  min-width: 0;
+}
+
+.toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.toolbar-label {
+  font-size: 12px;
+  color: #777;
+}
+
+#sheet-name {
+  font-weight: 600;
+  color: #222;
+}
+
+#sheet-manager-btn,
+.sheet-menu-actions button {
+  border: 1px solid #cfcfcf;
+  background: #fff;
+  color: #222;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#sheet-manager-btn:hover,
+.sheet-menu-actions button:hover {
+  background: #f3f3f3;
+}
+
+.formula-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.formula-label {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #f0f0f0;
+  color: #666;
+  font-weight: 600;
+}
+
+#formula-bar {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
+  padding: 0 12px;
+  font: inherit;
+  background: #fff;
+}
+
+#formula-bar:focus,
+.cell-input:focus {
+  outline: 0px solid #2c7be5;
+  /* AMONIS: Modified: This prevents double outlines when the element is focused and also has the .selected or .editing class */
+}
+
+.sheet-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(320px, calc(100vw - 32px));
+  padding: 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.sheet-menu.hidden {
+  display: none;
+}
+
+.sheet-menu-header {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.sheet-list {
+  display: grid;
+  gap: 6px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.sheet-list button {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sheet-list button.active {
+  border-color: #2c7be5;
+  background: #eef5ff;
+}
+
+.sheet-menu-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sheet-menu-actions button {
+  flex: 1 1 0;
+}
+
+#grid-container {
+  overflow: auto;
+  margin-top: calc(env(safe-area-inset-top, 0px) + var(--toolbar-height) + 8px);
+  height: calc(var(--app-vh) - var(--toolbar-height) - env(safe-area-inset-top, 0px) - 24px);
+  border: 1px solid #ddd;
+  background: white;
+  position: relative;
+  border-radius: 10px;
+}
+
+.keyboard-open #grid-container {
+  height: calc(var(--app-vh) - var(--toolbar-height) - env(safe-area-inset-top, 0px) - 16px);
+}
+
+.grid-table {
+  border-collapse: collapse;
+  position: relative;
+}
+
+.grid-table th,
+.grid-table td {
+  border: 1px solid #e0e0e0;
+  padding: 8px 2px;
+  text-align: left;
+  height: 24px;
+  min-width: 60px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 16px;
+}
+
+.grid-table th {
+  background: #f9f9f9;
+  font-weight: 600;
+  color: #666;
+  user-select: none;
+}
+
+.header-row th {
+  background: #f0f0f0;
+  text-align: center;
+  width: 60px;
+  min-width: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.row-header {
+  background: #f0f0f0;
+  text-align: center;
+  width: 40px;
+  min-width: 40px;
+  color: #999;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.cell {
+  background: white;
+  cursor: text;
+  position: relative;
+  touch-action: manipulation;
+}
+
+.cell.selected {
+  box-shadow: inset 0 0 0 2px #2c7be5;
+}
+
+.cell.editing {
+  box-shadow: inset 0 0 0 2px #2c7be5;
+}
+
+.cell-input {
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  font-size: 16px;
+  margin: 0;
+  font-family: inherit;
+  line-height: 1;
+  background: white;
+  box-sizing: border-box;
+  touch-action: manipulation;
+}
+
+.cell.error {
+  color: #b42318;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --toolbar-height: 132px;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .toolbar-title {
+    justify-content: space-between;
+  }
+
+  .sheet-menu {
+    right: 0;
+    left: auto;
+  }
+
+  #grid-container {
+    height: calc(var(--app-vh) - var(--toolbar-height) - env(safe-area-inset-top, 0px) - 24px);
+  }
+}

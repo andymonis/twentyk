@@ -1,0 +1,292 @@
+:root {
+  --app-vh: 100vh;
+  --toolbar-height: 108px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+  font: 16px/1.4 system-ui, -apple-system, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+#app {
+  height: calc(var(--app-vh) - 16px);
+}
+
+.toolbar {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  width: calc(100% - 16px);
+  min-height: var(--toolbar-height);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  background: #fcfcfc;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  z-index: 3;
+}
+
+.toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.toolbar-label,
+.field-label,
+.section-note,
+.doc-meta {
+  font-size: 12px;
+  color: #777;
+}
+
+#toolbar-title {
+  font-weight: 600;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolbar-actions,
+.editor-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-btn,
+.toolbar-select,
+.doc-row {
+  border: 1px solid #cfcfcf;
+  background: #fff;
+  color: #222;
+  border-radius: 8px;
+}
+
+.toolbar-btn,
+.toolbar-select {
+  min-height: 40px;
+  padding: 8px 10px;
+}
+
+.toolbar-btn {
+  cursor: pointer;
+}
+
+.toolbar-btn:hover,
+.doc-row:hover,
+.toolbar-select:hover {
+  background: #f3f3f3;
+}
+
+.toolbar-btn[aria-pressed="true"] {
+  border-color: #2c7be5;
+  background: #eef5ff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#viewport {
+  height: calc(var(--app-vh) - var(--toolbar-height) - 24px);
+  margin-top: calc(var(--toolbar-height) + 8px);
+}
+
+.view {
+  height: 100%;
+}
+
+#list-view {
+  overflow: auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  padding: 16px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-head h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.document-list {
+  display: grid;
+  gap: 10px;
+}
+
+.doc-row {
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.doc-row.active {
+  border-color: #2c7be5;
+  background: #eef5ff;
+}
+
+.doc-label {
+  display: block;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.doc-preview {
+  display: block;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-state {
+  margin: 24px 0 0;
+  color: #666;
+}
+
+#editor-view {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+}
+
+.title-field {
+  display: grid;
+  gap: 8px;
+}
+
+#title-input,
+.editor-shell {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+}
+
+#title-input {
+  min-height: 48px;
+  padding: 0 14px;
+}
+
+.editor-shell {
+  min-height: 0;
+  padding: 12px;
+  overflow: auto;
+}
+
+.editor-body {
+  min-height: 100%;
+  outline: none;
+}
+
+.editor-block {
+  position: relative;
+  min-height: 24px;
+  padding: 6px 6px 6px 0;
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.editor-block[data-block="h1"] {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.editor-block[data-block="h2"] {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.editor-block[data-block="li"] {
+  padding-left: 18px;
+}
+
+.editor-block[data-block="li"]::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #666;
+}
+
+.editor-block:focus,
+#title-input:focus,
+.toolbar-btn:focus,
+.toolbar-select:focus,
+.doc-row:focus {
+  outline: 2px solid #2c7be5;
+  outline-offset: 1px;
+}
+
+.mark-btn[data-mark="i"] {
+  font-style: italic;
+}
+
+.mark-btn[data-mark="u"] {
+  text-decoration: underline;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --toolbar-height: 148px;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-actions,
+  .editor-controls {
+    flex-wrap: wrap;
+  }
+
+  .toolbar-btn,
+  .toolbar-select {
+    flex: 1 1 auto;
+  }
+}

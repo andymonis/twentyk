@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM</title>
+  <style><!--INLINE_CSS--></style>
+</head>
+<body>
+  <div id="app">
+    <header class="toolbar">
+      <div class="toolbar-section toolbar-title">
+        <button id="customers-home-btn" class="toolbar-btn" type="button">Customers</button>
+        <div>
+          <div class="toolbar-label">Pocket Desk</div>
+          <div id="toolbar-heading" class="toolbar-heading">Local CRM</div>
+        </div>
+      </div>
+      <div class="toolbar-section toolbar-actions">
+        <button id="new-customer-btn" class="toolbar-btn" type="button">New customer</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="panel list-panel" aria-labelledby="list-title">
+        <div class="panel-head">
+          <div>
+            <div class="panel-label">Customer list</div>
+            <h1 id="list-title">All customers</h1>
+          </div>
+          <div id="list-note" class="panel-note">Local-only</div>
+        </div>
+        <div id="search-slot" class="search-slot is-hidden" aria-hidden="true">
+          <div class="field-shell placeholder-block">Search arrives in slice 6</div>
+        </div>
+        <div id="list-slot" class="stack" aria-live="polite"></div>
+      </section>
+      <section class="panel detail-panel" aria-labelledby="detail-title">
+        <div class="panel-head">
+          <div>
+            <div class="panel-label">Detail view</div>
+            <h2 id="detail-title">Select a customer</h2>
+          </div>
+          <div id="detail-note" class="panel-note">Grayscale v1</div>
+        </div>
+        <div id="detail-slot" class="detail-shell" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+  <script><!--INLINE_JS--></script>
+</body>
+</html>
